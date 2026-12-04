@@ -1,63 +1,57 @@
-# Versalo — Цільова сторінка для власників магазинів Shopify
+# Versalo — Shopify Store Translation Landing Page
 
-Односторінковий статичний лендинг для **Versalo** — сервісу перекладу магазинів Shopify на 30 мов одним кліком. Побудований на чистому HTML, CSS та JavaScript без сторонніх фреймворків і зовнішніх блокуючих запитів для максимальної швидкодії на мобільних пристроях.
+A single-page static landing page for **Versalo**, a fictional product that translates Shopify stores into 30 languages in one click. Built with clean vanilla HTML, CSS, and JavaScript with zero external render-blocking assets for fast mobile performance.
 
-## Реалізовані вимоги
+## Requirements Covered
 
-- **Точний заголовок (`<h1>`)**: `Продавати 30 мовами до п'ятниці`
-- **Три блоки переваг**: переклад в один клік, готове міжнародне SEO (`hreflang`, локалізовані URL, метатеги) та автосинхронізація каталогу 24/7.
-- **Картка цін**: `Starter`, `$19/місяць`.
-- **Форма реєстрації (`Ім'я` + `Електронна пошта`)**:
-  - Порожнє ім'я або недійсна електронна адреса показує доступну помилку поруч із відповідним полем (без перезавантаження).
-  - Валідна відправка показує повідомлення про успіх без перезавантаження сторінки.
-- **Аналітика**: при успішній реєстрації викликається точно:
+- **Exact headline (`<h1>`)**: `Sell in 30 languages by Friday`
+- **Three benefit blocks**: One-click 30-language translation, built-in international SEO (`hreflang`, localized URLs, meta tags), and always-on 24/7 catalog sync.
+- **Pricing card**: `Starter`, `$19/month`.
+- **Signup form (`Name` + `Email`)**:
+  - Blank name or invalid email displays an accessible error message next to the field without reloading.
+  - Valid submission displays a success message without reloading the page.
+- **Analytics**: On successful signup, runs exactly:
   ```js
   window.dataLayer.push({event: "generate_lead", plan: "starter"});
   ```
-- **SEO та Open Graph**: `<title>`, `<meta name="description">`, `og:title`, `og:description`, `og:image` (`1200×630` PNG), `og:url`, `<link rel="canonical">`, `robots.txt`.
-- **Мобільна адаптивність**: коректно працює при ширині екрана **390 px** без горизонтального прокручування.
-- **Продуктивність**: оптимізовано під **Mobile PageSpeed ≥ 90** (системні шрифти без FOIT/CLS, легка розмітка, інлайн SVG, `defer`-скрипт).
+- **SEO & Open Graph**: `<title>`, `<meta name="description">`, `og:title`, `og:description`, `og:image` (`1200×630` PNG), `og:url`, `<link rel="canonical">`, `robots.txt`.
+- **Mobile layout**: Works cleanly at **390 px** viewport width with zero horizontal scrolling.
+- **Performance**: Engineered for **Mobile PageSpeed ≥ 90** (system font stack with zero FOIT/CLS, lightweight CSS, inline SVGs, deferred JS).
 
-## Структура репозиторію
+## Repository Structure
 
 ```text
 .
-├── index.html                  # Семантична розмітка, SEO, Open Graph, форма
-├── styles.css                  # Адаптивні стилі (mobile-first, 390px+)
-├── app.js                      # Валідація, ARIA-синхронізація, dataLayer, інтерактивне прев'ю
-├── og-image.png                # Open Graph зображення 1200×630
-├── favicon.svg                 # Іконка сайту
-├── robots.txt                  # Дозвіл індексації
-└── .github/workflows/deploy.yml # Автоматичний деплой на GitHub Pages
+├── index.html                   # Semantic HTML, SEO, Open Graph, signup form
+├── styles.css                   # Mobile-first responsive styles (390px+)
+├── app.js                       # Validation, ARIA sync, dataLayer event, interactive preview
+├── og-image.png                 # 1200×630 Open Graph preview image
+├── favicon.svg                  # Site icon
+├── robots.txt                   # Indexing policy
+└── .github/workflows/deploy.yml # Automated GitHub Pages deployment
 ```
 
-## Локальний перегляд
+## Local Preview
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Відкрийте у браузері `http://localhost:8080`.
+Open `http://localhost:8080` in your browser.
 
-## Публікація (безкоштовно)
+## Free Deployment
 
-### Варіант 1: GitHub Pages (рекомендовано — налаштовано автоматично)
+### Option 1: GitHub Pages (recommended — pre-configured)
 
-1. Створіть **публічний** репозиторій на GitHub та запуште код:
+1. Push this repository to a **public** GitHub repo:
    ```bash
    git remote add origin https://github.com/<your-username>/<repo-name>.git
    git push -u origin main
    ```
-2. У налаштуваннях репозиторію відкрийте **Settings → Pages → Build and deployment → Source** та оберіть **GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` автоматично опублікує сайт і підставить фактичний URL сторінки у `<link rel="canonical">`, `og:url` та `og:image`.
+2. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+3. The included workflow `.github/workflows/deploy.yml` publishes the site automatically and replaces the placeholder domain in `<link rel="canonical">`, `og:url`, and `og:image` with your live GitHub Pages URL.
 
-### Варіант 2: Netlify / Vercel / Cloudflare Pages
+### Option 2: Netlify / Vercel / Cloudflare Pages
 
-Підключіть цей публічний репозиторій без команди збірки (Build command: порожньо, Publish directory: `.`).  
-Після отримання домену замініть `https://versalo-shopify.pages.dev` у файлі `index.html` (4 рядки: `canonical`, `og:url`, `og:image`, `twitter:image`) на ваш реальний URL і запуште оновлення.
-
-## Перевірка після публікації
-
-1. Перевірте мобільну оцінку на [PageSpeed Insights](https://pagespeed.web.dev/) — цільовий показник Performance ≥ 90.
-2. Перевірте ширину `390px` у DevTools (відсутність горизонтального скролу).
-3. Перевірте форму: помилки біля полів при порожньому імені / невалідному email та поява `{event: "generate_lead", plan: "starter"}` у `window.dataLayer` після успішної відправки.
+Connect the public repository with no build command (Publish directory: `.`).  
+After deployment, replace `https://versalo-shopify.pages.dev` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`) with your live URL and push the update.

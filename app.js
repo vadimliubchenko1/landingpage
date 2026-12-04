@@ -5,19 +5,11 @@ window.dataLayer = window.dataLayer || [];
 (() => {
   /* --- Interactive Hero Language Preview --- */
   const previewTranslations = {
-    uk: {
-      url: 'yourshop.com/products/nomad-backpack',
-      status: 'Перекладено автоматично · SEO готове',
-      title: 'Шкіряний рюкзак Nomad 20L',
-      desc: 'Водонепроникна натуральна шкіра, відділення для ноутбука 16″ та довічна гарантія на фурнітуру.',
-      price: '€149',
-      cta: 'Додати в кошик',
-    },
     en: {
-      url: 'yourshop.com/en/products/nomad-leather-backpack',
+      url: 'yourshop.com/products/nomad-leather-backpack',
       status: 'Auto-translated · SEO ready',
       title: 'Nomad 20L Leather Backpack',
-      desc: 'Water-resistant full-grain leather, padded 16″ laptop sleeve, and lifetime hardware warranty.',
+      desc: 'Water-resistant full-grain leather, padded 16″ laptop sleeve, and a lifetime hardware warranty.',
       price: '$159',
       cta: 'Add to cart',
     },
@@ -37,14 +29,6 @@ window.dataLayer = window.dataLayer || [];
       price: '149 €',
       cta: 'Ajouter au panier',
     },
-    pl: {
-      url: 'yourshop.com/pl/products/skorzany-plecak-nomad',
-      status: 'Przetłumaczono automatycznie · SEO gotowe',
-      title: 'Skórzany plecak Nomad 20L',
-      desc: 'Wodoodporna skóra naturalna, przegroda na laptopa 16″ oraz dożywotnia gwarancja na okucia.',
-      price: '649 zł',
-      cta: 'Dodaj do koszyka',
-    },
     es: {
       url: 'yourshop.com/es/products/mochila-cuero-nomad',
       status: 'Traducido automáticamente · SEO listo',
@@ -52,6 +36,22 @@ window.dataLayer = window.dataLayer || [];
       desc: 'Cuero natural resistente al agua, compartimento para portátil de 16″ y garantía de por vida.',
       price: '149 €',
       cta: 'Añadir al carrito',
+    },
+    it: {
+      url: 'yourshop.com/it/products/zaino-pelle-nomad',
+      status: 'Tradotto automaticamente · SEO pronto',
+      title: 'Zaino in pelle Nomad 20L',
+      desc: 'Pelle pieno fiore idrorepellente, scomparto imbottito per laptop da 16″ e garanzia a vita.',
+      price: '149 €',
+      cta: 'Aggiungi al carrello',
+    },
+    ja: {
+      url: 'yourshop.com/ja/products/nomad-leather-backpack',
+      status: '自動翻訳済み · SEO対応',
+      title: 'Nomad 20L レザーバックパック',
+      desc: '撥水フルグレインレザー、16インチ対応ノートPCスリーブ、金具の生涯保証付き。',
+      price: '¥24,800',
+      cta: 'カートに追加',
     },
   };
 
@@ -143,13 +143,13 @@ window.dataLayer = window.dataLayer || [];
   const getFieldError = (input) => {
     const value = input.value.trim();
     if (input === nameInput) {
-      if (!value) return "Введіть ваше ім'я.";
+      if (!value) return 'Please enter your name.';
       return '';
     }
     if (input === emailInput) {
-      if (!value) return 'Введіть вашу електронну адресу.';
+      if (!value) return 'Please enter your email address.';
       if (input.validity.typeMismatch || !EMAIL_PATTERN.test(value)) {
-        return 'Введіть коректну електронну адресу у форматі you@store.com.';
+        return 'Please enter a valid email address in the format you@store.com.';
       }
       return '';
     }
@@ -225,12 +225,12 @@ window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({event: "generate_lead", plan: "starter"});
 
     if (successMessage) {
-      successMessage.textContent = `Дякуємо, ${userName}! Інструкцію з підключення тарифу Starter ($19/місяць) підготовлено для ${userEmail}.`;
+      successMessage.textContent = `Thanks, ${userName}! Your Starter ($19/month) setup instructions are ready for ${userEmail}.`;
     }
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Заявку надіслано';
+      submitBtn.textContent = 'Signed up';
     }
 
     if (successBanner) {
@@ -253,7 +253,7 @@ window.dataLayer = window.dataLayer || [];
       });
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Зареєструватися на Starter — $19/місяць';
+        submitBtn.textContent = 'Sign up for Starter — $19/month';
       }
       if (successBanner) {
         successBanner.hidden = true;
